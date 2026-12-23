@@ -65,3 +65,9 @@ test -s output/anomaly_20260729.md
 
 Outputs land in `output/anomaly_YYYYMMDD.csv` + `.md`. The complete verification runbook is
 in [`docs/verification.md`](docs/verification.md).
+
+## 发行与维护
+
+本发行包按 [GPL-3.0-only](LICENSE) 分发。第三方依赖和数据仍受各自条款约束。QuantSkills 发布维护者为 [abgyjaguo](https://github.com/abgyjaguo)。
+
+[English](README.en.md) · [Cursor、Claude Code、Codex、Hermes 与 OpenClaw 加载说明](agents/portable-loader.md)
