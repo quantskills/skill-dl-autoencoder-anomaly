@@ -2,6 +2,7 @@
 name: skill-dl-autoencoder-anomaly
 description: 深度自编码器无监督异常检测 —— 用户问「今天哪些股票走势最异常」「沪深300 异常股」「AE 跑一下」「找不像自己往常样子的股票」类问题时触发。对沪深300成分股用最近60日窗口重训一个MLP自编码器，输出T日重建误差Top-10异常股，按「样式② 结构化播报」呈现。
 tags: [quant, anomaly, autoencoder, deep-learning, csi300]
+license: GPL-3.0-only
 ---
 
 # 深度自编码器 · 沪深300 无监督异常检测
@@ -313,3 +314,7 @@ python scripts/scan.py \
 - 依赖 `get_factor` 的 `turnover` 与 `market_cap` 字段完整性；首次校准时若缺列，自动回退到 `get_stock_daily_post`（需要动手编辑 `scripts/data.py` 选择数据源）
 - **首次实测发现**：`get_factor` 实际不返回 `name` 列（文档写有但响应无），已从 `get_stock_daily_post` 补入。
 - **复权跳变未过滤**：若一段窗口内某股票经历除权除息或送股等极端调整，其 `ret`/`amplitude` 会出现异常大的数值（20260729 榜单 Top-2 国电电力 ret_T=318 即此类情形）。v0.2 计划在 `features.py` 增加 `|ret| < 0.11` 的软过滤，剔除明显的复权跳变样本。
+
+## 运行与维护
+
+QuantSkills 发布维护者为 abgyjaguo。请保留完整仓库，按照 [运行说明](agents/portable-loader.md) 使用同一套脚本。数据来源、参数和适用假设见 [项目说明](README.md)。数据缺失、样本选择和交易成本会限制结论的适用范围。仅供研究与教育，使用前请核对数据授权与风险，不构成投资建议。
